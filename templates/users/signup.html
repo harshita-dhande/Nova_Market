@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Join Nova — Nova Market{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; padding-top: 8rem; padding-bottom: 8rem;">
+    <div class="card staggered-load">
+        <h1 style="margin-bottom: 2rem; font-size: 3rem;">JOIN THE <span class="accent-text">CELL</span></h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small style="display: block; margin-top: 0.5rem; color: var(--muted); font-size: 0.75rem;">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <p style="color: var(--secondary); font-weight: 700; font-size: 0.8rem; margin-top: 0.5rem;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 50px;">INITIALIZE ACCOUNT</button>
+        </form>
+
+        <p style="margin-top: 2rem; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; text-align: center;">
+            ALREADY PART OF THE NETWORK? <a href="{% url 'login' %}" class="accent-text">LOGIN</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

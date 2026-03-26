@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Launch Mission — Nova Market{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; padding-top: 8rem; padding-bottom: 8rem;">
+    <div class="card staggered-load">
+        <h1 style="margin-bottom: 3rem; font-size: 3.5rem;">LAUNCH <span class="accent-text">MISSION</span></h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <p style="color: var(--secondary); font-weight: 700; font-size: 0.8rem; margin-top: 0.5rem;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn" style="width: 100%; border-radius: 50px; font-size: 1.1rem; padding: 1.5rem;">TRANSMIT TO NETWORK</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

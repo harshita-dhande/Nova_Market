@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications — Nova Market{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; padding-top: 8rem; padding-bottom: 8rem;">
+    <div style="margin-bottom: 4rem;">
+        <h1 style="font-size: 3.5rem;">ALERTS <span class="accent-text">&</span> FEED</h1>
+    </div>
+
+    {% if notifications %}
+        <div class="staggered-load" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% for notification in notifications %}
+                <div class="card" style="padding: 1.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; {% if not notification.is_read %}border-color: var(--secondary); background: rgba(124, 58, 237, 0.05);{% endif %}">
+                    <p style="font-weight: 700; font-size: 1rem;">{{ notification.message }}</p>
+                    <span style="font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 700;">
+                        {{ notification.created_at|timesince }} AGO
+                    </span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card" style="padding: 6rem; text-align: center; border-style: dashed;">
+            <p class="heading" style="font-size: 1.5rem; color: var(--muted);">SILENCE IN THE NETWORK.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

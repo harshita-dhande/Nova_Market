@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Freelancer Dashboard — Nova Market{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4rem;">
+        <h1 style="font-size: 3.5rem;">ACTIVE <span class="accent-text">CELLS</span></h1>
+        <a href="{% url 'job_list' %}" class="btn" style="border-radius: 50px;">DISCOVER JOBS</a>
+    </div>
+
+    {% if applications %}
+        <div class="staggered-load grid">
+            {% for app in applications %}
+                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <p class="heading" style="color: var(--secondary); font-size: 0.8rem; margin-bottom: 1rem;">MISSION LOG</p>
+                        <h3 style="margin-bottom: 1rem; font-size: 1.8rem;">{{ app.job.title }}</h3>
+                        <p style="color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">CLIENT: {{ app.job.business.company_name }}</p>
+                        <p style="margin-top: 1.5rem; font-size: 0.8rem; opacity: 0.6;">INITIALIZED: {{ app.applied_at|date:"M d, Y" }}</p>
+                    </div>
+                    <div style="margin-top: 3rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge" style="{% if app.status == 'ACCEPTED' %}background: var(--accent); color: #000; border-color: #000;{% endif %}">
+                            {{ app.status }}
+                        </span>
+                        <a href="{% url 'job_detail' app.job.pk %}" style="font-weight: 900; font-size: 0.8rem; color: var(--accent);">VIEW DATA →</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card" style="padding: 6rem; text-align: center; background: rgba(124, 58, 237, 0.05); border-style: dashed;">
+            <p class="heading" style="font-size: 2rem; margin-bottom: 1rem;">NO MISSIONS INITIALIZED</p>
+            <p style="color: var(--muted); margin-bottom: 3rem;">YOUR NETWORK ID IS ACTIVE. START EXPLORING THE MARKET.</p>
+            <a href="{% url 'job_list' %}" class="btn btn-primary" style="border-radius: 50px;">BROWSE MISSIONS</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

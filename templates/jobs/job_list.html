@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Board — Nova Market{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <div style="margin-bottom: 5rem; text-align: center;">
+        <h1 style="font-size: 5rem; line-height: 0.9;">OPEN <span class="accent-text">MISSIONS</span></h1>
+        <p style="margin-top: 2rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">ACCESSING LOCAL DATABASE... {{ jobs.count }} RESULTS FOUND</p>
+    </div>
+
+    {% if jobs %}
+        <div class="staggered-load grid">
+            {% for job in jobs %}
+                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem;">
+                            <span class="badge" style="border-radius: 4px;">{{ job.business.company_name }}</span>
+                            <span style="color: var(--accent); font-weight: 900; font-size: 1.2rem;">${{ job.budget }}</span>
+                        </div>
+                        <h3 style="margin-bottom: 1.5rem; font-size: 2.2rem; line-height: 1.1;">{{ job.title }}</h3>
+                        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem;">{{ job.description|truncatewords:20 }}</p>
+                        
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;">
+                            {% for skill in job.required_skills.split %}
+                                <span style="font-size: 0.7rem; font-weight: 900; padding: 0.4rem 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 4px; text-transform: uppercase;">
+                                    {{ skill }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <a href="{% url 'job_detail' job.pk %}" class="btn btn-secondary" style="width: 100%; border-radius: 50px;">INITIALIZE APPLICATION</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card" style="padding: 6rem; text-align: center; border-style: dashed;">
+            <p class="heading" style="font-size: 2rem; color: var(--muted);">THE MARKET IS DARK.</p>
+            <p style="margin-top: 1rem; color: var(--muted);">RECHECK BACK LATER FOR NEW MISSIONS.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

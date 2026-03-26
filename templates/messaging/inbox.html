@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Inbox — Nova Market{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px; padding-top: 6rem; padding-bottom: 8rem;">
+    <div style="margin-bottom: 4rem;">
+        <h1 style="font-size: 4rem;">SECURE <span class="accent-text">INBOX</span></h1>
+    </div>
+
+    {% if conversations %}
+        <div class="staggered-load" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% for conv in conversations %}
+                <a href="{% url 'conversation' conv.other_user.pk %}" class="card" style="padding: 2rem 3rem; display: flex; align-items: center; justify-content: space-between; border-color: var(--border); transition: 0.3s ease;">
+                    <div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">{{ conv.other_user.username }}</h3>
+                        <p style="color: var(--muted); font-size: 0.9rem;">LATEST DATA: {{ conv.last_message.content|truncatewords:10 }}</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-size: 0.75rem; color: var(--muted); font-weight: 700; text-transform: uppercase;">
+                            {{ conv.last_message.created_at|timesince }} AGO
+                        </span>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card" style="padding: 6rem; text-align: center; border-style: dashed;">
+            <p class="heading" style="font-size: 2rem; color: var(--muted);">THE FREQUENCY IS DARK.</p>
+            <p style="margin-top: 1rem; color: var(--muted);">NO ACTIVE DECRYPTED CONVERSATIONS FOUND.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

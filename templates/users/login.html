@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Network — Nova Market{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 500px; padding-top: 10rem; padding-bottom: 10rem;">
+    <div class="card staggered-load">
+        <h1 style="margin-bottom: 2rem; font-size: 3rem;">WELCOME <span class="accent-text">BACK</span></h1>
+
+        {% if form.errors %}
+            <div style="margin-bottom: 2rem; padding: 1.25rem; border: 2px solid var(--secondary); border-radius: 12px; background: rgba(124, 58, 237, 0.08);">
+                <p style="color: var(--secondary); font-weight: 900; font-size: 0.85rem; text-transform: uppercase;">
+                    ⚠ INVALID CREDENTIALS. CHECK YOUR NETWORK ID AND ACCESS KEY.
+                </p>
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="form-group">
+                <label for="id_username">NETWORK ID</label>
+                <input type="text" name="username" id="id_username" required placeholder="USERNAME" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="id_password">ACCESS KEY</label>
+                <input type="password" name="password" id="id_password" required placeholder="PASSWORD" autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn" style="width: 100%; border-radius: 50px;">INITIALIZE LINK</button>
+        </form>
+
+        <p style="margin-top: 2rem; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; text-align: center;">
+            NOT IN THE SYSTEM? <a href="{% url 'signup' %}" class="accent-text">SIGN UP</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

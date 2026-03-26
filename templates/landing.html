@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nova Market — The Future of Freelance{% endblock %}
+
+{% block content %}
+<div class="container hero">
+    <div class="staggered-load">
+        <p class="heading" style="color: var(--secondary); font-size: 1.2rem; margin-bottom: 2rem; letter-spacing: 0.2em;">BEYOND THE ORDINARY</p>
+        <h1 class="hero-title">
+            NOVA<br><span class="accent-text">MARKET</span>
+        </h1>
+        
+        <p class="hero-p">
+            THE CHROMATIC ENGINE FOR ELITE TALENT. 
+            BUILD THE SPECTACULAR, IGNORE THE BASIC.
+        </p>
+
+        <div style="display: flex; gap: 2rem; justify-content: center;">
+            <a href="{% url 'signup' %}?role=FREELANCER" class="btn" style="font-size: 1.1rem; padding: 1.5rem 3rem;">I'M A FREELANCER</a>
+            <a href="{% url 'signup' %}?role=BUSINESS" class="btn btn-secondary" style="font-size: 1.1rem; padding: 1.5rem 3rem;">I'M A BUSINESS</a>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="padding-bottom: 8rem;">
+    <div class="grid">
+        <div class="card">
+            <div style="height: 60px; width: 60px; background: var(--secondary); border-radius: 12px; margin-bottom: 2rem; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.5rem; color: #fff;">01</div>
+            <h3 style="margin-bottom: 1.5rem; color: var(--accent);">NEO-BRUTALIST</h3>
+            <p style="color: var(--muted);">WE DON'T DO BORING. OUR INTERFACE IS AS BOLD AS THE PROJECTS YOU'LL BUILD HERE.</p>
+        </div>
+        <div class="card">
+            <div style="height: 60px; width: 60px; background: var(--accent); border-radius: 12px; margin-bottom: 2rem; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.5rem; color: #000;">02</div>
+            <h3 style="margin-bottom: 1.5rem; color: var(--secondary);">ELITE ONLY</h3>
+            <p style="color: var(--muted);">A CURATED ECOSYSTEM FOR TOP-TIER DESIGNERS, DEVELOPERS, AND VISIONARIES.</p>
+        </div>
+        <div class="card" style="background: linear-gradient(135deg, var(--surface), var(--secondary));">
+            <div style="height: 60px; width: 60px; background: #fff; border-radius: 12px; margin-bottom: 2rem; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.5rem; color: #000;">03</div>
+            <h3 style="margin-bottom: 1.5rem; color: #fff;">HYPER-DRIVE</h3>
+            <p style="color: rgba(255,255,255,0.8);">FAST PAYMENTS, DIRECT COMMUNICATION, AND ZERO FRICTION FOR YOUR WORKFLOW.</p>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="text-align: center; padding: 4rem 0;">
+        <h2 style="font-size: 3rem; margin-bottom: 2rem;">READY TO <span class="accent-text">LAUNCH?</span></h2>
+        <a href="{% url 'signup' %}" class="btn btn-outline" style="border-radius: 50px;">JOIN THE NETWORK NOW</a>
+    </div>
+</div>
+{% endblock %}

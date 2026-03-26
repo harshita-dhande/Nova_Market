@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Business Dashboard — Nova Market{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4rem;">
+        <h1 style="font-size: 3.5rem;">MISSION <span class="accent-text">CONTROL</span></h1>
+        <a href="{% url 'post_job' %}" class="btn" style="border-radius: 50px;">LAUNCH NEW MISSION</a>
+    </div>
+
+    {% if jobs %}
+        <div class="staggered-load grid">
+            {% for job in jobs %}
+                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <p class="heading" style="color: var(--accent); font-size: 0.8rem;">ACTIVE MISSION</p>
+                            <span class="badge" style="background: var(--surface); color: var(--secondary); border-color: var(--secondary);">
+                                {{ job.applications.count }} APPS
+                            </span>
+                        </div>
+                        <h3 style="margin-bottom: 1rem; font-size: 2rem; line-height: 1.1;">{{ job.title }}</h3>
+                        <p style="color: var(--muted); font-size: 0.9rem; text-transform: uppercase;">BUDGET: ${{ job.budget }}</p>
+                    </div>
+
+                    <div style="margin-top: 4rem; display: flex; gap: 1rem;">
+                        <a href="{% url 'applicants' job.pk %}" class="btn" style="flex: 1; font-size: 0.8rem; padding: 1rem;">VIEW SQUAD</a>
+                        <a href="{% url 'job_detail' job.pk %}" class="btn btn-outline" style="flex: 1; font-size: 0.8rem; padding: 1rem;">DATA</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card" style="padding: 6rem; text-align: center; background: rgba(173, 255, 47, 0.05); border-style: dashed;">
+            <p class="heading" style="font-size: 2.5rem; margin-bottom: 1.5rem;">THE NETWORK IS IDLE</p>
+            <p style="color: var(--muted); margin-bottom: 4rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+                INITIALIZE YOUR FIRST MISSION TO TAP INTO OUR ELITE TALENT POOL.
+            </p>
+            <a href="{% url 'post_job' %}" class="btn" style="border-radius: 50px; padding: 1.5rem 4rem;">POST FIRST JOB</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
